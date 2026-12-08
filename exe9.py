@@ -1,0 +1,10 @@
+nome = input('qual o seu nome')
+idade = int(input('qual sua idade?'))
+altura = float(input('qual a sua altura?'))
+salario = float(input('qual seu salario?'))
+
+print('nome:' , nome)
+print('idade em 2030' , idade + 4)
+print('altura em cm' , altura * 100)
+print('salario com aumento:' , salario * 1.1)
+print('salario por dia:' , salario / 30)
