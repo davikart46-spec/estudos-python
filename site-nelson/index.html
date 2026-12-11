@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelson Castro | Instrutor de Pilotagem de Kart</title>
+<meta name="description" content="Nelson Castro – instrutor de pilotagem e piloto de kart. Aulas, coaching em pista, traçado e telemetria para você baixar seu tempo de volta.">
+<meta property="og:title" content="Nelson Castro | Instrutor de Pilotagem de Kart">
+<meta property="og:description" content="Aulas de pilotagem, traçado e telemetria para pilotos de kart. Baixe seu tempo de volta.">
+<meta property="og:image" content="assets/nelson.jpg">
+<meta name="theme-color" content="#0a0c0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c0e; --bg2:#111418; --card:#151a1f; --line:#232a31;
+  --txt:#eef2f5; --muted:#9aa5b0;
+  --green:#2fe07a; --green-d:#1aa857;
+  --radius:14px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 .78rem/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.tag::before{content:"";width:22px;height:2px;background:var(--green)}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-bottom:18px}
+h2 em{font-style:italic;color:var(--green)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:620px}
+.checker{height:14px;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/14px 14px;opacity:.9}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:.98rem;transition:.2s;border:2px solid transparent;cursor:pointer}
+.btn svg{width:20px;height:20px}
+.btn-primary{background:var(--green);color:#04140a}
+.btn-primary:hover{background:#4ff090;transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(47,224,122,.6)}
+.btn-ghost{border-color:var(--line);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:"Barlow Condensed";font-weight:800;font-size:1.5rem;text-transform:uppercase;font-style:italic;letter-spacing:.02em}
+.logo span{color:var(--green)}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{font-size:.92rem;color:var(--muted);transition:.2s}
+.nav ul a:hover{color:var(--txt)}
+.nav .btn{padding:10px 20px;font-size:.88rem}
+.burger{display:none;background:none;border:0;color:var(--txt);width:40px;height:40px}
+@media(max-width:900px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  header.open{background:var(--bg)}
+  header.open .nav ul{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:10px 22px 26px;gap:0;border-bottom:1px solid var(--line)}
+  header.open .nav ul a{display:block;padding:14px 0;font-size:1.1rem;color:var(--txt);border-bottom:1px solid var(--line)}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 50% at 80% 40%,rgba(47,224,122,.16),transparent 70%),
+  linear-gradient(180deg,transparent 70%,var(--bg));z-index:0}
+.speedlines{position:absolute;inset:0;z-index:0;opacity:.35;background:repeating-linear-gradient(-12deg,transparent 0 46px,rgba(255,255,255,.025) 46px 48px)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(3.2rem,9vw,7rem);font-weight:800;font-style:italic;margin:6px 0 20px}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--green)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:32px}
+.hero p strong{color:var(--txt);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.photo{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1b2228,#0e1114);border:1px solid var(--line);transform:skewX(-4deg)}
+.photo img{width:100%;height:100%;object-fit:cover;transform:skewX(4deg) scale(1.08)}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.9rem;padding:20px;transform:skewX(4deg)}
+.photo .badge{position:absolute;left:18px;bottom:18px;transform:skewX(4deg);background:var(--green);color:#04140a;padding:8px 14px;border-radius:8px;font:800 1rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em}
+.hero-track{position:absolute;right:-60px;top:50%;width:620px;transform:translateY(-50%);opacity:.18;z-index:0}
+.hero-track path{stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .photo{max-width:360px;transform:none}
+  .photo img,.photo .ph,.photo .badge{transform:none}
+  .hero-track{display:none}
+}
+
+/* stats */
+.stats{background:var(--bg2);padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 20px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:800 italic clamp(2rem,4vw,3rem)/1 "Barlow Condensed";color:var(--green)}
+.stat span{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:700px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-grid p{color:var(--muted);margin-bottom:16px}
+.about-grid p strong{color:var(--txt)}
+.pillars{display:grid;gap:14px}
+.pillar{display:flex;gap:16px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.pillar i{flex:none;width:44px;height:44px;border-radius:10px;background:rgba(47,224,122,.12);display:grid;place-items:center;color:var(--green)}
+.pillar i svg{width:22px;height:22px}
+.pillar h3{font-size:1.3rem;margin-bottom:4px}
+.pillar p{margin:0;font-size:.94rem}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}}
+
+/* services */
+#servicos{background:var(--bg2)}
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{position:relative;padding:30px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s}
+.svc:hover{border-color:var(--green);transform:translateY(-4px)}
+.svc .num{position:absolute;right:18px;top:12px;font:800 italic 3.4rem/1 "Barlow Condensed";color:rgba(255,255,255,.05)}
+.svc i{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--green);color:#04140a;margin-bottom:20px}
+.svc i svg{width:26px;height:26px}
+.svc h3{font-size:1.6rem;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc ul{list-style:none;margin-top:14px;display:grid;gap:6px}
+.svc li{font-size:.9rem;padding-left:20px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--green)}
+.svc.featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,#132019,var(--card) 60%)}
+@media(max-width:1000px){.svc-grid{grid-template-columns:1fr 1fr}.svc.featured{grid-column:1/-1}}
+@media(max-width:640px){.svc-grid{grid-template-columns:1fr}.svc.featured{grid-template-columns:1fr}}
+
+/* telemetry chart */
+.tele{background:#0b0f0d;border:1px solid #1d2a22;border-radius:12px;padding:16px}
+.tele-top{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.tele-top b{color:var(--green)}
+.tele svg{width:100%;height:auto}
+.legend{display:flex;gap:16px;font-size:.75rem;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px;counter-reset:s}
+.step{padding:26px;border-top:3px solid var(--green);background:var(--card);border-radius:0 0 var(--radius) var(--radius)}
+.step::before{counter-increment:s;content:"0" counter(s);font:800 italic 2.4rem/1 "Barlow Condensed";color:var(--green);display:block;margin-bottom:12px}
+.step h3{font-size:1.35rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.93rem}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* audience */
+#para-quem{background:var(--bg2)}
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.aud div{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.aud h3{font-size:1.5rem;margin-bottom:8px}
+.aud h3 small{display:block;font:600 .72rem Inter;letter-spacing:.15em;color:var(--green);margin-bottom:8px}
+.aud p{color:var(--muted);font-size:.95rem}
+@media(max-width:800px){.aud{grid-template-columns:1fr}}
+
+/* titles */
+.titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:40px}
+.title{display:flex;align-items:center;gap:16px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.title svg{flex:none;width:34px;height:34px;color:var(--green)}
+.title b{font:800 1.3rem/1.1 "Barlow Condensed";text-transform:uppercase;display:block}
+.title span{font-size:.85rem;color:var(--muted)}
+
+/* faq */
+.faq{max-width:820px;margin:40px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:1.05rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--green);transition:.2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{color:var(--muted);padding:0 0 22px}
+
+/* cta */
+.cta{position:relative;text-align:center;padding:110px 0;overflow:hidden;background:radial-gradient(ellipse at center,rgba(47,224,122,.18),transparent 65%)}
+.cta h2{font-size:clamp(2.6rem,7vw,5rem);font-style:italic}
+.cta .lead{margin:0 auto 34px}
+.cta .cta-row{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--green)}
+
+/* floating whatsapp (mobile) */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);transition:.2s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:30px;height:30px;color:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero-track path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+section[id]{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<!-- Ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+</svg>
+
+<header id="top">
+  <nav class="wrap nav">
+    <a href="#" class="logo">Nelson <span>Castro</span></a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#titulos">Títulos</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+    <a class="btn btn-primary js-wa" href="#"><svg><use href="#i-wa"/></svg>Agendar aula</a>
+    <button class="burger" aria-label="Abrir menu"><svg viewBox="0 0 24 24" width="28" height="28"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="speedlines"></div>
+  <svg class="hero-track" viewBox="0 0 600 400" fill="none"><path stroke="#2fe07a" stroke-width="6" stroke-linecap="round" d="M80 300 C40 300 30 240 70 220 L230 150 C270 130 260 80 300 70 L470 40 C540 30 570 90 530 130 L430 210 C400 235 430 260 470 255 L520 250 C570 245 580 320 530 335 L150 345 C110 348 100 300 80 300Z"/></svg>
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="tag">Instrutor de pilotagem · Piloto de kart</span>
+      <h1>Baixe seu<br><span class="outline">tempo</span> de volta</h1>
+      <p>Sou <strong>Nelson Castro</strong>, vice-campeão do GP Brasil e campeão mineiro de kart. Eu ajudo pilotos a evoluir de verdade com <strong>aulas práticas, traçado, análise de telemetria</strong> e acompanhamento em pista.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary js-wa" href="#"><svg><use href="#i-wa"/></svg>Quero evoluir na pista</a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <div class="photo rv">
+      <!-- Coloque a foto do Nelson em assets/nelson.jpg -->
+      <div class="ph">Coloque a foto do Nelson em<br><b>assets/nelson.jpg</b></div>
+      <img src="assets/nelson.jpg" alt="Nelson Castro, instrutor de pilotagem, com macacão de kart" onerror="this.remove()">
+      <span class="badge">Piloto oficial 2024</span>
+    </div>
+  </div>
+</section>
+
+<div class="checker"></div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b>Vice</b><span>GP Brasil</span></div>
+    <div class="stat"><b>Campeão</b><span>Mineiro</span></div>
+    <div class="stat"><b>Piloto</b><span>do ano AKAMIG</span></div>
+    <div class="stat"><b>Multi</b><span>campeão endurance</span></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <span class="tag">Quem é Nelson</span>
+      <h2>Da pista <em>pra você</em></h2>
+      <p>Anos de competição no kart, com títulos no <strong>Campeonato Mineiro, Copa BH, FKMG, NKC e MK</strong>, viraram um método de ensino. Hoje meu foco é passar essa experiência pra frente: ajudar cada piloto a entender o kart, a pista e a si mesmo.</p>
+      <p>Não é só dar volta. É entender <strong>onde você perde tempo</strong>, por que perde e o que fazer pra corrigir, com dados, vídeo e treino direcionado.</p>
+      <a class="btn btn-ghost js-wa" href="#" style="margin-top:10px">Conversar com o Nelson</a>
+    </div>
+    <div class="pillars rv">
+      <div class="pillar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c3-8 6-8 9-4s6 4 9-4"/></svg></i><div><h3>Traçado ideal</h3><p>Ponto de frenagem, tangência e saída de curva pensados pra cada pista.</p></div></div>
+      <div class="pillar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg></i><div><h3>Dados, não achismo</h3><p>Telemetria pra mostrar exatamente onde estão os décimos.</p></div></div>
+      <div class="pillar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><h3>Consistência</h3><p>Volta rápida é bom. Volta rápida repetida é o que ganha corrida.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="svc-head rv">
+      <div>
+        <span class="tag">Serviços</span>
+        <h2>O que eu faço <em>por você</em></h2>
+      </div>
+      <p class="lead">Do primeiro contato com o kart até a preparação para o campeonato: atendimento individual, adaptado ao seu nível e ao seu objetivo.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc rv">
+        <span class="num">01</span>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M5 16l5-3M19 16l-5-3"/></svg></i>
+        <h3>Aula de pilotagem</h3>
+        <p>Treino prático em pista com orientação a cada sessão.</p>
+        <ul><li>Posição e postura no kart</li><li>Frenagem e aceleração</li><li>Do iniciante ao avançado</li></ul>
+      </article>
+
+      <article class="svc rv">
+        <span class="num">02</span>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20c0-6 4-6 6-10s6-6 10-6"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg></i>
+        <h3>Traçado & pista</h3>
+        <p>Estudo de cada curva do circuito para você andar no limite.</p>
+        <ul><li>Pontos de referência</li><li>Tangência e saída de curva</li><li>Ultrapassagem e defesa</li></ul>
+      </article>
+
+      <article class="svc rv">
+        <span class="num">03</span>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 10l5-3v10l-5-3M3 7h12v10H3z"/></svg></i>
+        <h3>Análise de vídeo</h3>
+        <p>Revisão das suas voltas, com comparação lado a lado.</p>
+        <ul><li>Onboard comentado</li><li>Erros e acertos de cada volta</li><li>Plano de treino a partir do vídeo</li></ul>
+      </article>
+
+      <article class="svc featured rv">
+        <div>
+          <span class="num">04</span>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg></i>
+          <h3>Telemetria</h3>
+          <p>Leitura dos dados do seu kart (velocidade, RPM, tempos por setor) comparados com uma volta de referência. Você enxerga onde freia cedo demais, onde acelera tarde e quanto tempo isso custa.</p>
+          <ul><li>Comparativo de voltas e setores</li><li>Velocidade mínima em curva</li><li>Relatório com pontos de melhoria</li></ul>
+        </div>
+        <div class="tele" aria-hidden="true">
+          <div class="tele-top"><span>Velocidade · volta</span><b>Δ −0,412s</b></div>
+          <svg viewBox="0 0 320 150">
+            <g stroke="#1d2a22" stroke-width="1"><path d="M0 30H320M0 75H320M0 120H320"/><path d="M80 0V150M160 0V150M240 0V150"/></g>
+            <path d="M0 110 C20 40 40 30 60 35 S80 120 100 115 S130 30 160 28 S190 95 205 100 S230 40 260 38 S290 110 320 105" fill="none" stroke="#5f6b75" stroke-width="2.2"/>
+            <path d="M0 110 C20 36 40 26 62 30 S84 108 102 104 S130 24 160 22 S190 84 206 88 S232 32 262 30 S292 100 320 98" fill="none" stroke="#2fe07a" stroke-width="2.6"/>
+            <g fill="#9aa5b0" font-size="9" font-family="Inter"><text x="4" y="146">S1</text><text x="84" y="146">S2</text><text x="164" y="146">S3</text><text x="244" y="146">S4</text></g>
+          </svg>
+          <div class="legend"><span style="--c:#5f6b75">Sua volta</span><span style="--c:#2fe07a">Após o treino</span></div>
+        </div>
+      </article>
+
+      <article class="svc rv">
+        <span class="num">05</span>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V4M4 4h13l-2 4 2 4H4"/></svg></i>
+        <h3>Coaching em corrida</h3>
+        <p>Acompanhamento no dia da prova, de treino livre à bandeirada.</p>
+        <ul><li>Estratégia de largada</li><li>Leitura de pista e clima</li><li>Endurance e trocas de piloto</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Como funciona</span>
+      <h2>Seu caminho <em>até o pódio</em></h2>
+      <p class="lead">Um processo simples, do diagnóstico ao resultado no cronômetro.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Conversa</h3><p>Você me chama no WhatsApp e me conta seu nível, sua pista e seu objetivo.</p></div>
+      <div class="step rv"><h3>Diagnóstico</h3><p>Sessão em pista com vídeo e telemetria pra mapear onde está o tempo perdido.</p></div>
+      <div class="step rv"><h3>Treino direcionado</h3><p>Trabalho focado nos pontos certos: traçado, frenagem, consistência.</p></div>
+      <div class="step rv"><h3>Resultado</h3><p>Comparamos os dados do antes e depois. A evolução aparece no cronômetro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="para-quem">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Para quem é</span>
+      <h2>Do primeiro kart <em>ao campeonato</em></h2>
+    </div>
+    <div class="aud">
+      <div class="rv"><h3><small>Nível 1</small>Iniciantes</h3><p>Quer começar no kart com a base certa, com segurança e sem pegar vícios de pilotagem.</p></div>
+      <div class="rv"><h3><small>Nível 2</small>Amadores & Rental</h3><p>Já anda, mas travou no tempo. Quer entender o que falta pra brigar na frente.</p></div>
+      <div class="rv"><h3><small>Nível 3</small>Competidores</h3><p>Disputa campeonatos e endurances e quer dados, estratégia e preparação de alto nível.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TÍTULOS -->
+<section id="titulos">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Currículo</span>
+      <h2>Experiência <em>que vem da pista</em></h2>
+      <p class="lead">Quem ensina também compete. Alguns dos resultados na carreira:</p>
+    </div>
+    <div class="titles">
+      <div class="title rv"><svg><use href="#i-trophy"/></svg><div><b>Vice-campeão</b><span>GP Brasil</span></div></div>
+      <div class="title rv"><svg><use href="#i-trophy"/></svg><div><b>Campeão Mineiro</b><span>Kart</span></div></div>
+      <div class="title rv"><svg><use href="#i-trophy"/></svg><div><b>Campeão Copa BH</b><span>2º semestre</span></div></div>
+      <div class="title rv"><svg><use href="#i-trophy"/></svg><div><b>Campeão FKMG, NKC e MK</b><span>Campeonatos regionais</span></div></div>
+      <div class="title rv"><svg><use href="#i-trophy"/></svg><div><b>Piloto do ano</b><span>AKAMIG</span></div></div>
+      <div class="title rv"><svg><use href="#i-trophy"/></svg><div><b>Multicampeão</b><span>Provas de endurance</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <span class="tag">Dúvidas</span>
+      <h2>Perguntas <em>frequentes</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Preciso ter kart próprio?</summary><p>Não. As aulas podem ser feitas em kart de aluguel (rental) ou no seu kart próprio. Na primeira conversa a gente define o melhor formato pra você.</p></details>
+      <details><summary>Nunca andei de kart. Posso fazer aula?</summary><p>Pode e deve. Começar com orientação evita vícios e acelera muito a sua evolução, além de ser mais seguro.</p></details>
+      <details><summary>Como funciona a telemetria?</summary><p>Usamos um sistema de aquisição de dados no kart que registra velocidade, rotação e tempos por setor. Depois analisamos juntos e comparamos com uma volta de referência para achar onde está o tempo.</p></details>
+      <details><summary>Em quais kartódromos você atende?</summary><p>Principalmente em Minas Gerais. Chama no WhatsApp e me fala qual pista você anda pra combinarmos.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do formato (aula avulsa, pacote, telemetria ou acompanhamento em corrida). Manda uma mensagem que eu te passo os valores.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap rv">
+    <span class="tag">Bora pra pista?</span>
+    <h2>Seu próximo décimo<br>começa <em>aqui</em></h2>
+    <p class="lead">Me chama no WhatsApp, conta seu objetivo e vamos montar seu treino.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary js-wa" href="#"><svg><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+      <a class="btn btn-ghost js-ig" href="#" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@nelsoncastrolopesfilho</a>
+    </div>
+  </div>
+</section>
+
+<div class="checker"></div>
+<footer>
+  <div class="wrap">
+    <a href="#" class="logo">Nelson <span>Castro</span></a>
+    <span>Instrutor de pilotagem · Piloto de kart</span>
+    <span>© <span id="ano"></span> Nelson Castro L. Filho</span>
+  </div>
+</footer>
+
+<a class="fab js-wa" href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+/* ====== CONFIGURE AQUI ====== */
+const WHATSAPP = "5531999999999";   // DDI + DDD + número, só dígitos (TROCAR pelo número do Nelson)
+const MSG = "Olá Nelson! Vim pelo seu site e quero saber mais sobre as aulas de pilotagem.";
+const INSTAGRAM = "https://www.instagram.com/nelsoncastrolopesfilho/";
+/* ============================ */
+
+const waLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG)}`;
+document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-ig").forEach(a => a.href = INSTAGRAM);
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+const header = document.getElementById("top");
+addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 30), {passive:true});
+document.querySelector(".burger").addEventListener("click", () => header.classList.toggle("open"));
+document.querySelectorAll(".nav ul a").forEach(a => a.addEventListener("click", () => header.classList.remove("open")));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
