@@ -16,7 +16,7 @@
 :root{
   --bg:#0a0c0e; --bg2:#111418; --card:#151a1f; --line:#232a31;
   --txt:#eef2f5; --muted:#9aa5b0;
-  --green:#2fe07a; --green-d:#1aa857;
+  --red:#e10600; --red-d:#a30400;
   --radius:14px; --max:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,27 +27,27 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 section{padding:96px 0}
-.tag{display:inline-flex;align-items:center;gap:8px;font:600 .78rem/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
-.tag::before{content:"";width:22px;height:2px;background:var(--green)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 .78rem/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.tag::before{content:"";width:22px;height:2px;background:var(--red)}
 h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-bottom:18px}
-h2 em{font-style:italic;color:var(--green)}
+h2 em{font-style:italic;color:var(--red)}
 .lead{color:var(--muted);font-size:1.08rem;max-width:620px}
 .checker{height:14px;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/14px 14px;opacity:.9}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:.98rem;transition:.2s;border:2px solid transparent;cursor:pointer}
 .btn svg{width:20px;height:20px}
-.btn-primary{background:var(--green);color:#04140a}
-.btn-primary:hover{background:#4ff090;transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(47,224,122,.6)}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:#ff2b20;transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(225,6,0,.6)}
 .btn-ghost{border-color:var(--line);color:var(--txt)}
-.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+.btn-ghost:hover{border-color:var(--red);color:var(--red)}
 
 /* nav */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
 header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{font-family:"Barlow Condensed";font-weight:800;font-size:1.5rem;text-transform:uppercase;font-style:italic;letter-spacing:.02em}
-.logo span{color:var(--green)}
+.logo span{color:var(--red)}
 .nav ul{display:flex;gap:30px;list-style:none}
 .nav ul a{font-size:.92rem;color:var(--muted);transition:.2s}
 .nav ul a:hover{color:var(--txt)}
@@ -64,19 +64,19 @@ header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(ellipse 60% 50% at 80% 40%,rgba(47,224,122,.16),transparent 70%),
+  radial-gradient(ellipse 60% 50% at 80% 40%,rgba(225,6,0,.16),transparent 70%),
   linear-gradient(180deg,transparent 70%,var(--bg));z-index:0}
 .speedlines{position:absolute;inset:0;z-index:0;opacity:.35;background:repeating-linear-gradient(-12deg,transparent 0 46px,rgba(255,255,255,.025) 46px 48px)}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
 .hero h1{font-size:clamp(3.2rem,9vw,7rem);font-weight:800;font-style:italic;margin:6px 0 20px}
-.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--green)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--red)}
 .hero p{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:32px}
 .hero p strong{color:var(--txt);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px}
 .photo{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1b2228,#0e1114);border:1px solid var(--line);transform:skewX(-4deg)}
 .photo img{width:100%;height:100%;object-fit:cover;transform:skewX(4deg) scale(1.08)}
 .photo .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.9rem;padding:20px;transform:skewX(4deg)}
-.photo .badge{position:absolute;left:18px;bottom:18px;transform:skewX(4deg);background:var(--green);color:#04140a;padding:8px 14px;border-radius:8px;font:800 1rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em}
+.photo .badge{position:absolute;left:18px;bottom:18px;transform:skewX(4deg);background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;font:800 1rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em}
 .hero-track{position:absolute;right:-60px;top:50%;width:620px;transform:translateY(-50%);opacity:.18;z-index:0}
 .hero-track path{stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 4s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -92,7 +92,7 @@ header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .stat{padding:34px 20px;text-align:center;border-left:1px solid var(--line)}
 .stat:first-child{border-left:0}
-.stat b{display:block;font:800 italic clamp(2rem,4vw,3rem)/1 "Barlow Condensed";color:var(--green)}
+.stat b{display:block;font:800 italic clamp(2rem,4vw,3rem)/1 "Barlow Condensed";color:var(--red)}
 .stat span{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:700px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
@@ -102,7 +102,7 @@ header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-
 .about-grid p strong{color:var(--txt)}
 .pillars{display:grid;gap:14px}
 .pillar{display:flex;gap:16px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
-.pillar i{flex:none;width:44px;height:44px;border-radius:10px;background:rgba(47,224,122,.12);display:grid;place-items:center;color:var(--green)}
+.pillar i{flex:none;width:44px;height:44px;border-radius:10px;background:rgba(225,6,0,.12);display:grid;place-items:center;color:var(--red)}
 .pillar i svg{width:22px;height:22px}
 .pillar h3{font-size:1.3rem;margin-bottom:4px}
 .pillar p{margin:0;font-size:.94rem}
@@ -113,31 +113,31 @@ header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-
 .svc-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .svc{position:relative;padding:30px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s}
-.svc:hover{border-color:var(--green);transform:translateY(-4px)}
+.svc:hover{border-color:var(--red);transform:translateY(-4px)}
 .svc .num{position:absolute;right:18px;top:12px;font:800 italic 3.4rem/1 "Barlow Condensed";color:rgba(255,255,255,.05)}
-.svc i{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--green);color:#04140a;margin-bottom:20px}
+.svc i{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;margin-bottom:20px}
 .svc i svg{width:26px;height:26px}
 .svc h3{font-size:1.6rem;margin-bottom:10px}
 .svc p{color:var(--muted);font-size:.95rem}
 .svc ul{list-style:none;margin-top:14px;display:grid;gap:6px}
 .svc li{font-size:.9rem;padding-left:20px;position:relative}
-.svc li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--green)}
-.svc.featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,#132019,var(--card) 60%)}
+.svc li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--red)}
+.svc.featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,#241010,var(--card) 60%)}
 @media(max-width:1000px){.svc-grid{grid-template-columns:1fr 1fr}.svc.featured{grid-column:1/-1}}
 @media(max-width:640px){.svc-grid{grid-template-columns:1fr}.svc.featured{grid-template-columns:1fr}}
 
 /* telemetry chart */
-.tele{background:#0b0f0d;border:1px solid #1d2a22;border-radius:12px;padding:16px}
+.tele{background:#110b0b;border:1px solid #2c1c1c;border-radius:12px;padding:16px}
 .tele-top{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
-.tele-top b{color:var(--green)}
+.tele-top b{color:var(--red)}
 .tele svg{width:100%;height:auto}
 .legend{display:flex;gap:16px;font-size:.75rem;color:var(--muted);margin-top:8px}
 .legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px;counter-reset:s}
-.step{padding:26px;border-top:3px solid var(--green);background:var(--card);border-radius:0 0 var(--radius) var(--radius)}
-.step::before{counter-increment:s;content:"0" counter(s);font:800 italic 2.4rem/1 "Barlow Condensed";color:var(--green);display:block;margin-bottom:12px}
+.step{padding:26px;border-top:3px solid var(--red);background:var(--card);border-radius:0 0 var(--radius) var(--radius)}
+.step::before{counter-increment:s;content:"0" counter(s);font:800 italic 2.4rem/1 "Barlow Condensed";color:var(--red);display:block;margin-bottom:12px}
 .step h3{font-size:1.35rem;margin-bottom:8px}
 .step p{color:var(--muted);font-size:.93rem}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
@@ -148,14 +148,14 @@ header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-
 .aud{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .aud div{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
 .aud h3{font-size:1.5rem;margin-bottom:8px}
-.aud h3 small{display:block;font:600 .72rem Inter;letter-spacing:.15em;color:var(--green);margin-bottom:8px}
+.aud h3 small{display:block;font:600 .72rem Inter;letter-spacing:.15em;color:var(--red);margin-bottom:8px}
 .aud p{color:var(--muted);font-size:.95rem}
 @media(max-width:800px){.aud{grid-template-columns:1fr}}
 
 /* titles */
 .titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:40px}
 .title{display:flex;align-items:center;gap:16px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
-.title svg{flex:none;width:34px;height:34px;color:var(--green)}
+.title svg{flex:none;width:34px;height:34px;color:var(--red)}
 .title b{font:800 1.3rem/1.1 "Barlow Condensed";text-transform:uppercase;display:block}
 .title span{font-size:.85rem;color:var(--muted)}
 
@@ -164,19 +164,20 @@ header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:1.05rem;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--green);transition:.2s}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--red);transition:.2s}
 details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 details p{color:var(--muted);padding:0 0 22px}
 
 /* cta */
-.cta{position:relative;text-align:center;padding:110px 0;overflow:hidden;background:radial-gradient(ellipse at center,rgba(47,224,122,.18),transparent 65%)}
+.cta{position:relative;text-align:center;padding:110px 0;overflow:hidden;background:radial-gradient(ellipse at center,rgba(225,6,0,.18),transparent 65%)}
 .cta h2{font-size:clamp(2.6rem,7vw,5rem);font-style:italic}
+.cta .wrap{position:relative;z-index:1}
 .cta .lead{margin:0 auto 34px}
 .cta .cta-row{justify-content:center}
 
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer a:hover{color:var(--green)}
+footer a:hover{color:var(--red)}
 
 /* floating whatsapp (mobile) */
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);transition:.2s}
@@ -188,6 +189,23 @@ footer a:hover{color:var(--green)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero-track path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
 section[id]{scroll-margin-top:70px}
+/* ===== bandeira quadriculada ===== */
+.flag-bg{position:absolute;z-index:0;pointer-events:none;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/var(--sq,40px) var(--sq,40px)}
+.hero .flag-bg{top:0;right:0;width:55%;height:100%;--sq:46px;opacity:.11;transform:skewY(-8deg);transform-origin:top right;
+  -webkit-mask:linear-gradient(250deg,#000 0%,transparent 70%);mask:linear-gradient(250deg,#000 0%,transparent 70%)}
+.cta .flag-bg{inset:0;--sq:34px;opacity:.06;-webkit-mask:radial-gradient(ellipse at center,transparent 30%,#000 80%);mask:radial-gradient(ellipse at center,transparent 30%,#000 80%)}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo .mini-flag{width:26px;height:18px;border-radius:2px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/9px 9px;transform:skewX(-10deg);box-shadow:3px 0 0 var(--red)}
+.topbar{position:fixed;inset:0 0 auto;height:4px;z-index:70;background:var(--red)}
+header{top:4px!important}
+.checker{position:relative}
+.checker.red{background:repeating-conic-gradient(var(--red) 0 25%,#000 0 50%) 0 0/14px 14px;opacity:1}
+.svc::after,.title::after{content:"";position:absolute;right:0;bottom:0;width:70px;height:70px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 25%,transparent 0 50%) 0 0/14px 14px;-webkit-mask:linear-gradient(135deg,transparent 40%,#000);mask:linear-gradient(135deg,transparent 40%,#000);pointer-events:none}
+.title{position:relative;overflow:hidden}
+.stats{position:relative}
+.stat b{text-shadow:0 0 30px rgba(225,6,0,.35)}
+h2 em{position:relative}
+
 </style>
 </head>
 <body>
@@ -199,9 +217,10 @@ section[id]{scroll-margin-top:70px}
   <symbol id="i-trophy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
 </svg>
 
+<div class="topbar"></div>
 <header id="top">
   <nav class="wrap nav">
-    <a href="#" class="logo">Nelson <span>Castro</span></a>
+    <a href="#" class="logo"><span class="mini-flag"></span>Nelson <span>Castro</span></a>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#servicos">Serviços</a></li>
@@ -217,7 +236,8 @@ section[id]{scroll-margin-top:70px}
 <!-- HERO -->
 <section class="hero">
   <div class="speedlines"></div>
-  <svg class="hero-track" viewBox="0 0 600 400" fill="none"><path stroke="#2fe07a" stroke-width="6" stroke-linecap="round" d="M80 300 C40 300 30 240 70 220 L230 150 C270 130 260 80 300 70 L470 40 C540 30 570 90 530 130 L430 210 C400 235 430 260 470 255 L520 250 C570 245 580 320 530 335 L150 345 C110 348 100 300 80 300Z"/></svg>
+  <div class="flag-bg"></div>
+  <svg class="hero-track" viewBox="0 0 600 400" fill="none"><path stroke="#e10600" stroke-width="6" stroke-linecap="round" d="M80 300 C40 300 30 240 70 220 L230 150 C270 130 260 80 300 70 L470 40 C540 30 570 90 530 130 L430 210 C400 235 430 260 470 255 L520 250 C570 245 580 320 530 335 L150 345 C110 348 100 300 80 300Z"/></svg>
   <div class="wrap hero-grid">
     <div class="rv">
       <span class="tag">Instrutor de pilotagem · Piloto de kart</span>
@@ -314,12 +334,12 @@ section[id]{scroll-margin-top:70px}
         <div class="tele" aria-hidden="true">
           <div class="tele-top"><span>Velocidade · volta</span><b>Δ −0,412s</b></div>
           <svg viewBox="0 0 320 150">
-            <g stroke="#1d2a22" stroke-width="1"><path d="M0 30H320M0 75H320M0 120H320"/><path d="M80 0V150M160 0V150M240 0V150"/></g>
+            <g stroke="#2c1c1c" stroke-width="1"><path d="M0 30H320M0 75H320M0 120H320"/><path d="M80 0V150M160 0V150M240 0V150"/></g>
             <path d="M0 110 C20 40 40 30 60 35 S80 120 100 115 S130 30 160 28 S190 95 205 100 S230 40 260 38 S290 110 320 105" fill="none" stroke="#5f6b75" stroke-width="2.2"/>
-            <path d="M0 110 C20 36 40 26 62 30 S84 108 102 104 S130 24 160 22 S190 84 206 88 S232 32 262 30 S292 100 320 98" fill="none" stroke="#2fe07a" stroke-width="2.6"/>
+            <path d="M0 110 C20 36 40 26 62 30 S84 108 102 104 S130 24 160 22 S190 84 206 88 S232 32 262 30 S292 100 320 98" fill="none" stroke="#e10600" stroke-width="2.6"/>
             <g fill="#9aa5b0" font-size="9" font-family="Inter"><text x="4" y="146">S1</text><text x="84" y="146">S2</text><text x="164" y="146">S3</text><text x="244" y="146">S4</text></g>
           </svg>
-          <div class="legend"><span style="--c:#5f6b75">Sua volta</span><span style="--c:#2fe07a">Após o treino</span></div>
+          <div class="legend"><span style="--c:#5f6b75">Sua volta</span><span style="--c:#e10600">Após o treino</span></div>
         </div>
       </article>
 
@@ -334,6 +354,7 @@ section[id]{scroll-margin-top:70px}
   </div>
 </section>
 
+<div class="checker red"></div>
 <!-- COMO FUNCIONA -->
 <section id="como-funciona">
   <div class="wrap">
@@ -404,6 +425,7 @@ section[id]{scroll-margin-top:70px}
 
 <!-- CTA -->
 <section class="cta">
+  <div class="flag-bg"></div>
   <div class="wrap rv">
     <span class="tag">Bora pra pista?</span>
     <h2>Seu próximo décimo<br>começa <em>aqui</em></h2>
@@ -415,10 +437,10 @@ section[id]{scroll-margin-top:70px}
   </div>
 </section>
 
-<div class="checker"></div>
+<div class="checker red"></div>
 <footer>
   <div class="wrap">
-    <a href="#" class="logo">Nelson <span>Castro</span></a>
+    <a href="#" class="logo"><span class="mini-flag"></span>Nelson <span>Castro</span></a>
     <span>Instrutor de pilotagem · Piloto de kart</span>
     <span>© <span id="ano"></span> Nelson Castro L. Filho</span>
   </div>
