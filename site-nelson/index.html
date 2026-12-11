@@ -127,6 +127,12 @@ header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-
 @media(max-width:640px){.svc-grid{grid-template-columns:1fr}.svc.featured{grid-template-columns:1fr}}
 
 /* telemetry chart */
+.tele-gal{display:grid;gap:14px}
+.tele-gal figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid #2c1c1c;background:#000}
+.tele-gal img{width:100%;height:auto;display:block}
+.tele-gal figcaption{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:9px 12px;border-top:2px solid var(--red)}
+.svc p strong{color:var(--txt)}
+
 .tele{background:#110b0b;border:1px solid #2c1c1c;border-radius:12px;padding:16px}
 .tele-top{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
 .tele-top b{color:var(--red)}
@@ -325,18 +331,12 @@ h2 em{position:relative}
           <span class="num">04</span>
           <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg></i>
           <h3>Telemetria</h3>
-          <p>Leitura dos dados do seu kart (velocidade, RPM, tempos por setor) comparados com uma volta de referência. Você enxerga onde freia cedo demais, onde acelera tarde e quanto tempo isso custa.</p>
+          <p>Telemetria com <strong>MyChron</strong> e análise de dados no software: velocidade, RPM, acelerador, freio e tempos por setor da sua volta comparados com uma volta de referência. Você enxerga onde freia cedo demais, onde acelera tarde e quanto tempo isso custa.</p>
           <ul><li>Comparativo de voltas e setores</li><li>Velocidade mínima em curva</li><li>Relatório com pontos de melhoria</li></ul>
         </div>
-        <div class="tele" aria-hidden="true">
-          <div class="tele-top"><span>Velocidade · volta</span><b>Δ −0,412s</b></div>
-          <svg viewBox="0 0 320 150">
-            <g stroke="#2c1c1c" stroke-width="1"><path d="M0 30H320M0 75H320M0 120H320"/><path d="M80 0V150M160 0V150M240 0V150"/></g>
-            <path d="M0 110 C20 40 40 30 60 35 S80 120 100 115 S130 30 160 28 S190 95 205 100 S230 40 260 38 S290 110 320 105" fill="none" stroke="#5f6b75" stroke-width="2.2"/>
-            <path d="M0 110 C20 36 40 26 62 30 S84 108 102 104 S130 24 160 22 S190 84 206 88 S232 32 262 30 S292 100 320 98" fill="none" stroke="#e10600" stroke-width="2.6"/>
-            <g fill="#9aa5b0" font-size="9" font-family="Inter"><text x="4" y="146">S1</text><text x="84" y="146">S2</text><text x="164" y="146">S3</text><text x="244" y="146">S4</text></g>
-          </svg>
-          <div class="legend"><span style="--c:#5f6b75">Sua volta</span><span style="--c:#e10600">Após o treino</span></div>
+        <div class="tele-gal">
+          <figure><img src="assets/mychron.jpg" alt="Painel de aquisição de dados MyChron instalado no kart" loading="lazy"><figcaption>Aquisição de dados no kart · MyChron</figcaption></figure>
+          <figure><img src="assets/telemetria-analise.jpg" alt="Tela de análise de telemetria com traçado da pista, acelerador, freio, RPM e velocidade" loading="lazy"><figcaption>Análise: acelerador, freio, RPM e velocidade</figcaption></figure>
         </div>
       </article>
 
