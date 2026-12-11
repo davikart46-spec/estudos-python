@@ -73,8 +73,8 @@ header.scrolled{background:rgba(10,12,14,.88);backdrop-filter:blur(12px);border-
 .hero p{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:32px}
 .hero p strong{color:var(--txt);font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px}
-.photo{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1b2228,#0e1114);border:1px solid var(--line);transform:skewX(-4deg)}
-.photo img{width:100%;height:100%;object-fit:cover;transform:skewX(4deg) scale(1.08)}
+.photo{position:relative;aspect-ratio:644/699;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1b2228,#0e1114);border:1px solid var(--line);box-shadow:12px 12px 0 var(--red)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .photo .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.9rem;padding:20px;transform:skewX(4deg)}
 .photo .badge{position:absolute;left:18px;bottom:18px;transform:skewX(4deg);background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;font:800 1rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em}
 .hero-track{position:absolute;right:-60px;top:50%;width:620px;transform:translateY(-50%);opacity:.18;z-index:0}
@@ -249,10 +249,7 @@ h2 em{position:relative}
       </div>
     </div>
     <div class="photo rv">
-      <!-- Coloque a foto do Nelson em assets/nelson.jpg -->
-      <div class="ph">Coloque a foto do Nelson em<br><b>assets/nelson.jpg</b></div>
       <img src="assets/nelson.jpg" alt="Nelson Castro, instrutor de pilotagem, com macacão de kart" onerror="this.remove()">
-      <span class="badge">Piloto oficial 2024</span>
     </div>
   </div>
 </section>
